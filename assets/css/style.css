@@ -305,8 +305,8 @@ section{padding:88px 0}
   .ftr .cols{grid-template-columns:1fr 1fr}
 }
 @media (max-width:860px){
-  .nav{position:fixed;inset:74px 0 auto 0;flex-direction:column;background:rgba(1,10,28,.98);padding:14px 20px 24px;gap:2px;transform:translateY(-120%);transition:transform .3s ease;margin:0}
-  .nav.open{transform:none}
+  .nav{position:fixed;inset:74px 0 auto 0;flex-direction:column;background:rgba(1,10,28,.98);padding:14px 20px 24px;gap:2px;transform:translateY(calc(-100% - 90px));visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s;margin:0;z-index:-1}
+  .nav.open{transform:none;visibility:visible;transition:transform .3s ease,visibility 0s}
   .nav a{padding:14px;font-size:17px}
   .burger{display:block;margin-left:auto}
   .tray{padding:9px 12px}.tray .lbl{display:none}

@@ -76,7 +76,7 @@
   /* gallery + lightbox */
   const gal = $('#gallery');
   if (gal) {
-    const cats = [['all', 'All'], ['bline', 'B-Line'], ['pagoda', 'Pagoda & twin-peak'], ['gazebo', 'Gazebos'], ['carshade', 'Car shades'], ['events', 'Décor & setups']];
+    const cats = [['all', 'All'], ['bline', 'B-Line'], ['pagoda', 'Pagoda & twin-peak'], ['dome', 'Dome tents'], ['gazebo', 'Gazebos'], ['carshade', 'Car shades'], ['events', 'Décor & setups']];
     // interleave categories so "All" reads as a mix, not blocks
     const by = {}; GALLERY.forEach(g => (by[g[2]] = by[g[2]] || []).push(g));
     const mixed = []; for (let i = 0; mixed.length < GALLERY.length; i++) Object.values(by).forEach(a => a[i] && mixed.push(a[i]));

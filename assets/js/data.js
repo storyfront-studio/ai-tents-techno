@@ -32,6 +32,10 @@ window.TENTS = [
     photos: ph('50-seater', [5, 2, 4, 3, 1]),
     blurb: 'A single-peak pagoda for 50 guests. Perfect for birthdays, ruracios, school days and church functions, in plain white or bold stripes.',
     feats: ['Seats 50', 'Window panels', 'Many colours'], modes: ['buy', 'hire'] },
+  { id: 'dome', name: 'Dome Tent', size: 'Large events', tag: 'Big crowds', cat: 'dome',
+    photos: ph('dome-tent', [3, 2, 1]),
+    blurb: 'Tall white peaks joined end to end with arched window walls. Our biggest setup, for weddings, conferences, funerals and church gatherings with a big guest list.',
+    feats: ['Multi-peak', 'Arched windows', 'Grows with your guest list'], modes: ['buy', 'hire'] },
   { id: 'gazebo', name: 'Gazebo', size: 'Compact', tag: 'Branding-ready', cat: 'gazebo',
     photos: ph('gazebo', [4, 3, 1, 2, 5]),
     blurb: 'A neat pop-up gazebo for registration desks, stands, exhibitions and small gatherings. Easy to move, quick to set up.',
@@ -73,6 +77,7 @@ window.GALLERY = [
   ...ph('decor', [1, 2, 3, 4, 5, 6]).map(n => [n, 'Décor & setup', 'events']),
   ...ph('event-setup', [1, 2]).map(n => [n, 'Décor & setup', 'events']),
   ...ph('50-seater', [1, 2, 3, 4, 5]).map(n => [n, '50 seater', 'pagoda']),
+  ...ph('dome-tent', [1, 2, 3]).map(n => [n, 'Dome tent', 'dome']),
   ...ph('gazebo', [1, 2, 3, 4, 5]).map(n => [n, 'Gazebo', 'gazebo']),
   ...ph('car-shade', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).map(n => [n, 'Car shade', 'carshade']),
 ];
