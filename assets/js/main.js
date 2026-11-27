@@ -2,6 +2,7 @@
    The quote list lives only in this browser (localStorage) until the visitor sends it on WhatsApp. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  let io; // reveal observer (declared first: the gallery renders before the reveal section runs)
   const KEY = 'aitents-quote';
   const subs = new Set();
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
@@ -75,7 +76,7 @@
   /* gallery + lightbox */
   const gal = $('#gallery');
   if (gal) {
-    const cats = [['all', 'All'], ['bline', 'B-Line'], ['pagoda', 'Pagoda & twin-peak'], ['gazebo', 'Gazebos'], ['carshade', 'Car shades']];
+    const cats = [['all', 'All'], ['bline', 'B-Line'], ['pagoda', 'Pagoda & twin-peak'], ['gazebo', 'Gazebos'], ['carshade', 'Car shades'], ['events', 'Décor & setups']];
     // interleave categories so "All" reads as a mix, not blocks
     const by = {}; GALLERY.forEach(g => (by[g[2]] = by[g[2]] || []).push(g));
     const mixed = []; for (let i = 0; mixed.length < GALLERY.length; i++) Object.values(by).forEach(a => a[i] && mixed.push(a[i]));
@@ -99,7 +100,6 @@
   }
 
   /* reveal on scroll */
-  let io;
   function observe() {
     if (!('IntersectionObserver' in window)) { $$('.rv').forEach(e => e.classList.add('in')); return; }
     io = io || new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
