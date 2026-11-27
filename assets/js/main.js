@@ -49,7 +49,7 @@
   /* tent cards */
   const tentCard = (t) => `
     <article class="card rv" id="${t.id}">
-      <div class="ph"><img src="${img(t.photos[0])}" alt="${t.name} ${t.size}, ${t.tag}" loading="lazy" width="800" height="600"><span class="tag">${t.tag}</span>
+      <div class="ph"><img src="${img(t.photos[0])}" srcset="${img(t.photos[0], 480)} 480w, ${img(t.photos[0])} 800w" sizes="(max-width:640px) 92vw, 380px" alt="${t.name} ${t.size}, ${t.tag}" loading="lazy" width="800" height="600"><span class="tag">${t.tag}</span>
         <div class="dots">${t.photos.slice(0, 5).map((p, i) => `<button type="button" aria-label="Photo ${i + 1}" data-p="${p}" class="${i ? '' : 'on'}"></button>`).join('')}</div></div>
       <div class="bd"><h3>${t.name} <small style="font-size:.62em;color:var(--red)">${t.size}</small></h3><p>${t.blurb}</p>
         <ul class="feat">${t.feats.map(f => `<li>${f}</li>`).join('')}</ul>
@@ -62,7 +62,7 @@
   document.addEventListener('click', e => {
     const d = e.target.closest('.dots button'); if (!d) return;
     const card = d.closest('.card'), im = $('img', card);
-    im.style.opacity = .25; setTimeout(() => { im.src = img(d.dataset.p); im.onload = () => { im.style.opacity = 1; }; }, 150);
+    im.style.opacity = .25; setTimeout(() => { im.srcset = `${img(d.dataset.p, 480)} 480w, ${img(d.dataset.p)} 800w`; im.src = img(d.dataset.p); im.onload = () => { im.style.opacity = 1; }; }, 150);
     $$('.dots button', card).forEach(x => x.classList.toggle('on', x === d));
   });
 
@@ -83,14 +83,32 @@
     let cur = 'all', shown = [];
     const chips = $('#chips');
     chips.innerHTML = cats.map(([k, l]) => `<button type="button" class="chip" data-c="${k}" aria-pressed="${k === 'all'}">${l}<span class="ct">${k === 'all' ? GALLERY.length : GALLERY.filter(g => g[2] === k).length}</span></button>`).join('');
+    // "All": tents in a 2-column grid, broken up by décor/setup and car-shade photos shown on their own, full width
+    const SOLO = ['events', 'carshade'];
+    const tile = (g) => `<a href="${img(g[0], 1280)}" data-i="${shown.push(g) - 1}" class="gi rv"><img src="${img(g[0])}" srcset="${img(g[0], 480)} 480w, ${img(g[0])} 800w" sizes="(max-width:640px) 46vw, 560px" alt="${g[1]} by AI Tents Techno" loading="lazy"><span>${g[1]}</span></a>`;
+    const solo = (g) => `<a href="${img(g[0], 1280)}" data-i="${shown.push(g) - 1}" class="gs rv" style="--b:url('../../${img(g[0], 480)}')"><img src="${img(g[0])}" srcset="${img(g[0], 800)} 800w, ${img(g[0], 1280)} 1280w" sizes="(max-width:1180px) 92vw, 1140px" alt="${g[1]} by AI Tents Techno" loading="lazy"><span>${g[1]}</span></a>`;
     const render = () => {
-      shown = mixed.filter(g => cur === 'all' || g[2] === cur);
-      gal.innerHTML = shown.map((g, i) => `<a href="${img(g[0], 1600)}" data-i="${i}" class="rv"><img src="${img(g[0])}" alt="${g[1]} by AI Tents Techno" loading="lazy"><span>${g[1]}</span></a>`).join('');
-      observe();
+      shown = [];
+      const list = mixed.filter(g => cur === 'all' || g[2] === cur);
+      if (cur !== 'all') { gal.innerHTML = `<div class="g2">${list.map(tile).join('')}</div>`; observe(); return; }
+      const grid = list.filter(g => !SOLO.includes(g[2]));
+      const ev = list.filter(g => g[2] === 'events'), cs = list.filter(g => g[2] === 'carshade');
+      const solos = []; for (let i = 0; i < Math.max(ev.length, cs.length); i++) { ev[i] && solos.push(ev[i]); cs[i] && solos.push(cs[i]); }
+      // spread the solo photos evenly between rows of two
+      const rows = []; for (let i = 0; i < grid.length; i += 2) rows.push(grid.slice(i, i + 2));
+      let html = '', si = 0, buf = [];
+      rows.forEach((r, ri) => {
+        buf.push(...r);
+        const due = Math.round((ri + 1) * solos.length / rows.length);
+        if (due > si) { html += `<div class="g2">${buf.map(tile).join('')}</div>`; buf = []; while (si < due) html += solo(solos[si++]); }
+      });
+      if (buf.length) html += `<div class="g2">${buf.map(tile).join('')}</div>`;
+      while (si < solos.length) html += solo(solos[si++]);
+      gal.innerHTML = html; observe();
     };
     chips.addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; cur = c.dataset.c; $$('.chip', chips).forEach(x => x.setAttribute('aria-pressed', x === c)); render(); });
     const lb = $('.lb'), lbi = $('img', lb), cap = $('p', lb); let at = 0;
-    const show = (i) => { at = (i + shown.length) % shown.length; lbi.src = img(shown[at][0], 1600); cap.textContent = `${shown[at][1]} · ${at + 1} / ${shown.length}`; };
+    const show = (i) => { at = (i + shown.length) % shown.length; lbi.src = img(shown[at][0], 1280); cap.textContent = `${shown[at][1]} · ${at + 1} / ${shown.length}`; };
     gal.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); show(+a.dataset.i); lb.classList.add('open'); });
     $('.x', lb).onclick = () => lb.classList.remove('open');
     $('.pv', lb).onclick = () => show(at - 1); $('.nx', lb).onclick = () => show(at + 1);

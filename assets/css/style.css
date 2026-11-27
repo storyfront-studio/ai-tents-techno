@@ -55,7 +55,7 @@ section{padding:88px 0}
 
 /* hero (photo background behind text) */
 .hero{position:relative;color:#fff;overflow:hidden;background:var(--ink)}
-.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);animation:drift 18s ease-out forwards}
+.hero .bg{position:absolute;inset:0;background-image:var(--bgl);background-size:cover;background-position:center;transform:scale(1.04);animation:drift 18s ease-out forwards}
 @keyframes drift{to{transform:scale(1)}}
 .hero .bg.m{display:none}
 @media (max-width:860px){.hero.has-m .bg{display:none}.hero.has-m .bg.m{display:block;background-position:center 30%}}
@@ -168,11 +168,19 @@ section{padding:88px 0}
 .chip:hover{border-color:var(--navy)}
 .chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .chip .ct{display:inline-block;margin-left:6px;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:var(--btn);color:#fff;font-size:11.5px;text-align:center;padding:0 5px}
-.masonry{columns:3 300px;column-gap:16px;margin-top:28px}
-.masonry a{display:block;margin-bottom:16px;border-radius:14px;overflow:hidden;break-inside:avoid;position:relative;cursor:zoom-in}
-.masonry img{width:100%;transition:transform .5s ease}
-.masonry a:hover img{transform:scale(1.04)}
-.masonry a span{position:absolute;left:10px;bottom:10px;background:rgba(1,10,28,.78);color:#fff;font:700 11.5px var(--ff);letter-spacing:1px;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.gal{margin-top:28px;display:grid;gap:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gi,.gs{display:block;position:relative;border-radius:16px;overflow:hidden;cursor:zoom-in;background:#dfe3ea}
+.gi{aspect-ratio:4/3}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.gi:hover img,.gs:hover img{transform:scale(1.04)}
+.gs{aspect-ratio:16/8;isolation:isolate}
+.gs::before{content:"";position:absolute;inset:-30px;background:var(--b) center/cover;filter:blur(26px) brightness(.55);z-index:-1}
+.gs img{width:100%;height:100%;object-fit:contain;transition:transform .5s ease}
+.gi span,.gs span{position:absolute;left:12px;bottom:12px;background:rgba(1,10,28,.8);color:#fff;font:700 11.5px var(--ff);letter-spacing:1px;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.gi::after,.gs::after{content:"";position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:rgba(1,10,28,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M20 20l-4.5-4.5M11 8.5v5M8.5 11h5'/%3E%3C/svg%3E") center/18px no-repeat;opacity:0;transition:opacity .2s}
+.gi:hover::after,.gs:hover::after{opacity:1}
+@media (max-width:640px){.gal,.g2{gap:8px}.gi,.gs{border-radius:12px}.gs{aspect-ratio:4/3}.gi span,.gs span{left:8px;bottom:8px;font-size:10px;padding:4px 8px}.gi::after,.gs::after{opacity:1;width:28px;height:28px;background-size:15px}}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(1,10,28,.94);display:none;align-items:center;justify-content:center;padding:20px}
 .lb.open{display:flex}
 .lb img{max-height:86vh;max-width:92vw;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
@@ -260,6 +268,7 @@ section{padding:88px 0}
 
 
 
+@media (max-width:860px){.hero .bg{background-image:var(--bgs)}}
 /* zoomed-out background hero: photo behind the text, showing more of the tent */
 .hero.zo{min-height:clamp(560px,48vw,740px);display:flex;align-items:center;padding:0!important}
 .hero.zo .bg{animation:none;transform:none;background-size:calc(min(max(560px,48vw),740px) * 1.16 / var(--war)) auto;background-repeat:no-repeat;--iw:calc(min(max(560px,48vw),740px) * 1.16 / var(--war));--x0:max(0px,calc(100% - var(--iw)));-webkit-mask-image:linear-gradient(90deg,transparent var(--x0),#000 calc(var(--x0) + 280px));mask-image:linear-gradient(90deg,transparent var(--x0),#000 calc(var(--x0) + 280px))}
