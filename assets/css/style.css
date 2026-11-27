@@ -259,6 +259,22 @@ section{padding:88px 0}
 .toast a{color:var(--coral);font-weight:800;text-decoration:none;white-space:nowrap}
 
 
+
+/* zoomed-out background hero: photo behind the text, showing more of the tent */
+.hero.zo{min-height:clamp(560px,48vw,740px);display:flex;align-items:center;padding:0!important}
+.hero.zo .bg{animation:none;transform:none;background-size:calc(min(max(560px,48vw),740px) * 1.16 / var(--war)) auto;background-repeat:no-repeat;--iw:calc(min(max(560px,48vw),740px) * 1.16 / var(--war));--x0:max(0px,calc(100% - var(--iw)));-webkit-mask-image:linear-gradient(90deg,transparent var(--x0),#000 calc(var(--x0) + 280px));mask-image:linear-gradient(90deg,transparent var(--x0),#000 calc(var(--x0) + 280px))}
+.hero.zo .amb{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(30px) brightness(.5) saturate(1.2)}
+.hero.zo .wrap{width:100%}
+.hero.zo .in{padding:96px 0}
+@media (max-width:860px){
+  /* phones: the whole photo width is shown at the top, text sits on its lower edge */
+  .hero.zo{display:block;min-height:0;background:var(--ink)}
+  .hero.zo .amb{display:none}
+  .hero.zo .bg,.hero.zo.has-m .bg.m{-webkit-mask-image:none;mask-image:none;bottom:auto;height:min(calc(100vw * var(--ar)),78vh);background-size:cover;background-position:center}
+  .hero.zo::after{background:linear-gradient(180deg,rgba(1,10,28,.18) 0,rgba(1,10,28,.12) calc(min(calc(100vw * var(--ar)),78vh) - 200px),rgba(1,10,28,.9) min(calc(100vw * var(--ar)),78vh),#010A1C 100%),radial-gradient(80% 40% at 0% 100%,rgba(122,15,46,.45),transparent 70%)}
+  .hero.zo .in{padding:calc(min(calc(100vw * var(--ar)),78vh) - 150px) 0 56px!important}
+}
+
 /* "fit" hero: whole photo visible (never cropped), blended into a blurred copy of itself */
 .hero.fit{min-height:600px;display:flex;align-items:center;padding:0!important}
 .hero.fit .amb{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.55) saturate(1.2);z-index:0}
